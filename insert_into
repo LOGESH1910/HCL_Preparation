@@ -1,0 +1,131 @@
+
+<!-- 
+11)  A college has a courses table to store course details. The table contains the course ID, course name, duration in months, and course fee. 
+The college wants to add the details of three new courses to the table.
+Assume the courses table is already created.
+OUTPUT FORMAT
+The three course records must be inserted successfully into the courses table. -->
+
+--query
+
+INSERT INTO courses (course_id, course_name, duration_months, course_fee)
+VALUES
+(101, 'Python Programming', 6, 25000.00),
+(102, 'Data Science', 8, 35000.00),
+(103, 'Machine Learning', 10, 45000.00);
+
+
+<!-- 12) A hospital has a patients table to maintain patient information. The table stores the patient ID, patient name, age, gender, and city.
+The hospital wants to register three new patients in the system.
+Write SQL statements to insert the following patient records into the patients table.
+patient_id	patient_name	age	gender	city
+201	Arun Kumar	35	Male	Chennai
+202	Priya Sharma	29	Female	Coimbatore
+203	Karthik Raj	42	Male	Madurai
+
+INPUT FORMAT
+Assume the patients table is already created.
+OUTPUT FORMAT
+The three patient records must be inserted successfully into the patients table -->
+
+--query
+
+INSERT INTO patients (patient_id, patient_name, age, gender, city)
+VALUES
+(201, 'Arun Kumar', 35, 'Male', 'Chennai'),
+(202, 'Priya Sharma', 29, 'Female', 'Coimbatore'),
+(203, 'Karthik Raj', 42, 'Male', 'Madurai');
+
+<!-- 13)A company has an employees table to maintain employee information. The employee_id is the primary key, and the table stores the employee name, department, and salary.
+The company wants to add three new employees to the database.
+Write SQL statements to insert the following employee records into the employees table.
+employee_id	employee_name	department	salary
+301	Meena Krishnan	HR	42000.00
+302	Rahul Kumar	IT	58000.00
+303	Divya Raj	Finance	51000.00
+
+INPUT FORMAT
+Assume the employees table is already created.
+OUTPUT FORMAT
+The three employee records must be inserted successfully into the employees table. -->
+
+--query
+
+INSERT INTO employees (employee_id, employee_name, department, salary)
+VALUES
+(301, 'Meena Krishnan', 'HR', 42000.00),
+(302, 'Rahul Kumar', 'IT', 58000.00),
+(303, 'Divya Raj', 'Finance', 51000.00);
+
+<!-- 14) A bank has a bank_accounts table to maintain customer account details. The table contains the account ID, customer name, account number, balance, and account status.
+The account_id is the primary key, and the account_number must be unique.
+The bank wants to register three new accounts. The status should be automatically assigned as Active using the default value defined in the table.
+Write SQL statements to insert the following three account records into the bank_accounts table.
+The status column should not be explicitly specified so that its default value is applied.
+account_id	customer_name	account_number	balance
+401	Suresh Kumar	ACC10001	25000.00
+402	Anitha Devi	ACC10002	45000.00
+403	Mohan Raj	ACC10003	18000.00
+
+INPUT FORMAT
+Assume the bank_accounts table is already created.
+OUTPUT FORMAT
+The three bank account records must be inserted successfully, with status automatically set to Active. -->
+
+
+--query
+
+INSERT INTO bank_accounts (account_id, customer_name, account_number, balance)
+VALUES
+(401, 'Suresh Kumar', 'ACC10001', 25000.00),
+(402, 'Anitha Devi', 'ACC10002', 45000.00),
+(403, 'Mohan Raj', 'ACC10003', 18000.00);
+
+<!-- 15) A college has students, courses, and enrollments tables to maintain student course enrollment information.
+The college wants to register three students, add two courses, and enroll the students in those courses.
+Write SQL statements to:
+•	Insert the following three students into the students table.
+•	Insert the following two courses into the courses table.
+•	Insert the specified enrollment records into the enrollments table.
+
+Student Records
+student_id	student_name	email	age
+501	Arun Prakash	arun@example.com	20
+502	Kavya Devi	kavya@example.com	19
+503	Rohit Kumar	rohit@example.com	21
+
+Course Records
+course_id	course_name	duration_months
+601	Python Programming	6
+602	Data Science	8
+
+Enrollment Records
+enrollment_id	student_id	course_id
+701	501	601
+702	502	601
+703	503	602
+
+The enrollment_status column should not be explicitly specified so that its default value is applied.
+INPUT FORMAT
+Assume the students, courses, and enrollments tables are already created.
+OUTPUT FORMAT
+The student, course, and enrollment records must be inserted successfully with the specified relationships and default enrollment status -->
+
+--query
+
+INSERT INTO students (student_id, student_name, email, age)
+VALUES
+(501, 'Arun Prakash', 'arun@example.com', 20),
+(502, 'Kavya Devi', 'kavya@example.com', 19),
+(503, 'Rohit Kumar', 'rohit@example.com', 21);
+
+INSERT INTO courses (course_id, course_name, duration_months)
+VALUES
+(601, 'Python Programming', 6),
+(602, 'Data Science', 8);
+
+INSERT INTO enrollments (enrollment_id, student_id, course_id)
+VALUES
+(701, 501, 601),
+(702, 502, 601),
+(703, 503, 602);
