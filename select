@@ -1,0 +1,158 @@
+-- 16) A company wants to identify employees who are currently working in the organization.
+-- Write an SQL statement to display the employee_id, employee_name, and department of employees whose status is Active.
+-- INPUT FORMAT
+-- Assume the employees table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the employee ID, employee name, and department of employees whose status is Active.
+
+--query
+
+SELECT employee_id, employee_name, department
+FROM employees
+WHERE status = 'Active';
+
+-- 17)A company wants to identify employees working in either the IT or Finance department.
+-- Write an SQL statement to display the employee name, department, and salary of employees belonging to the IT or Finance department.
+-- INPUT FORMAT
+-- Assume the employees table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the employee name, department, and salary of employees from the IT or Finance department.
+
+--query
+
+SELECT employee_name, department, salary
+FROM employees
+WHERE department IN ('IT', 'Finance');
+
+
+-- 18) An online store wants to identify products priced between ₹1,000 and ₹5,000.
+-- Write an SQL statement to display the product_name and price of products priced between ₹1,000 and ₹5,000.
+-- INPUT FORMAT
+-- Assume the products table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the product name and price of products whose price is between 1000.00 and 5000.00.
+
+--query
+
+SELECT product_name, price
+FROM products
+WHERE price BETWEEN 1000 AND 5000;
+
+-- 19)A retail company wants to find customers whose names start with the letter A.
+-- Write an SQL statement to display the customer_id and customer_name of customers whose names start with A.
+-- INPUT FORMAT
+-- Assume the customers table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the customer ID and customer name of customers whose names start with A.
+
+--query
+
+SELECT customer_id, customer_name
+FROM customers
+WHERE customer_name LIKE 'A%';
+
+-- 20)A company wants to identify employees from the IT or Finance departments whose salary is between ₹50,000 and ₹80,000.
+-- TASK
+-- Write an SQL statement to display the employee name, department, and salary of employees who belong to the IT or Finance
+--  department and have a salary between ₹50,000 and ₹80,000.
+-- INPUT FORMAT
+-- Assume the employees table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the employee name, department, and salary satisfying both conditions.
+
+--query
+
+SELECT employee_name, department, salary
+FROM employees
+WHERE department IN ('IT', 'Finance')
+AND salary BETWEEN 50000 AND 80000;
+
+-- 21) An electronics store wants to find products from either the Laptop or Mobile category whose product names contain the word Pro.
+-- TASK
+-- Write an SQL statement to display the product name, category, and price of products belonging to the Laptop or Mobile category whos
+-- e names contain Pro.
+-- INPUT FORMAT
+-- Assume the products table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the product name, category, and price satisfying both conditions.
+
+--query
+
+SELECT product_name, category, price
+FROM products
+WHERE category IN ('Laptop', 'Mobile')
+AND product_name LIKE '%Pro%';
+
+-- 22)An online shopping company wants to identify orders placed in 2025 where the order amount was between ₹2,000 and ₹10,000.
+--     TASK
+-- Write an SQL statement to display the order_id, customer_name, and total_amount of orders placed in 2025 with an amount between 
+-- ₹2,000 and ₹10,000.
+-- INPUT FORMAT
+-- Assume the orders table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the order ID, customer name, and total amount of orders satisfying both conditions.
+
+--query
+
+SELECT order_id, customer_name, total_amount
+FROM orders
+WHERE order_year = 2025
+AND total_amount BETWEEN 2000 AND 10000;
+
+-- 23) A delivery company wants to find customers from either Chennai or Coimbatore whose names end with the letter a.
+-- TASK
+-- Write an SQL statement to display the customer ID, customer name, and city of customers who are from Chennai or Coimbatore
+--  and whose names end with a.
+-- INPUT FORMAT
+-- Assume the customers table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the customer ID, customer name, and city satisfying both conditions.
+
+
+--query
+
+SELECT customer_id, customer_name, city
+FROM customers
+WHERE city IN ('Chennai', 'Coimbatore')
+AND customer_name LIKE '%a';
+
+-- 24) A company wants to identify experienced employees for a special project. The employees must belong to the IT, Data Science, or 
+-- Engineering department, have between 3 and 8 years of experience, and have names containing the letter a
+-- Write an SQL statement to display the employee name, department, experience, and salary of employees who:
+-- •	belong to IT, Data Science, or Engineering,
+-- •	have between 3 and 8 years of experience, and
+-- •	have the letter a in their name.
+
+-- INPUT FORMAT
+-- Assume the employees table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the employee name, department, experience, and salary of employees satisfying all three conditions.
+
+--query
+
+SELECT employee_name, department, experience_years, salary
+FROM employees
+WHERE department IN ('IT', 'Data Science', 'Engineering')
+AND experience_years BETWEEN 3 AND 8
+AND employee_name LIKE '%a%';
+
+-- 25) An online store is preparing a promotional campaign. Products are eligible if they belong to the Electronics, Accessories, or Computer category, 
+-- have a price between ₹2,000 and ₹50,000, and their product name starts with either Smart or Pro.
+
+-- Write an SQL statement to display the product ID, product name, category, and price of products that:
+-- •	belong to Electronics, Accessories, or Computer,
+-- •	have a price between ₹2,000 and ₹50,000, and
+-- •	have a product name starting with Smart or Pro.
+
+-- INPUT FORMAT
+-- Assume the products table is already created and the given records are already inserted.
+-- OUTPUT FORMAT
+-- Display the product ID, product name, category, and price of products satisfying all the specified conditions.
+
+--query
+
+SELECT product_id, product_name, category, price
+FROM products
+WHERE category IN ('Electronics', 'Accessories', 'Computer')
+AND price BETWEEN 2000 AND 50000
+AND (product_name LIKE 'Smart%' OR product_name LIKE 'Pro%');
