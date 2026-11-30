@@ -1,0 +1,237 @@
+--1) A college wants to maintain a database for storing the details of courses 
+-- offered to students. Each course has a course ID, course name, duration in months, and course fee.
+-- Write a SQL statement to create the courses table with the specified columns and datatypes.
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The courses table must be created successfully.
+
+-- query
+
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100),
+    duration INT,
+    course_fee DECIMAL(10,2)
+);  
+
+-- 2)A hospital wants to maintain basic patient information in its database. The system should store the patient ID, patient name, age, gender, and city.
+-- Write a SQL statement to create the patients table with the specified columns and datatypes.
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The patients table must be created successfully.
+
+-- query
+
+CREATE TABLE patients (
+    patient_id INT PRIMARY KEY,
+    patient_name VARCHAR(100),
+    age INT,
+    gender VARCHAR(10),
+    city VARCHAR(50)
+);
+
+
+-- 3)A company wants to maintain employee records. Every employee must have a unique employee ID that identifies the employee in the organization.
+-- The system should store the employee ID, employee name, department, and salary.
+-- Write a SQL statement to create the employees table with employee_id as the primary key.
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The employees table must be created successfully with employee_id as the primary key.
+
+-- query
+
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(100),
+    department VARCHAR(50),
+    salary DECIMAL(10,2)
+);
+
+
+-- 4)An e-commerce company wants to maintain its product catalog. Every product must have a unique product ID, and the product name is mandatory.
+-- The system should store the product ID, product name, category, and price.
+-- Write a SQL statement to create the products table with:
+-- •	product_id as the primary key.
+-- •	product_name as NOT NULL.
+
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The products table must be created successfully with the specified constraints.
+
+-- query
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,
+    category VARCHAR(50),
+    price DECIMAL(10,2)
+);
+
+
+-- 5)A library wants to maintain the details of its registered members. Each member must have a unique member ID.
+-- The member's name and email address are mandatory. No two members should be registered using the same email address.
+-- Write a SQL statement to create the library_members table with:
+-- •	member_id as the primary key.
+-- •	member_name as NOT NULL.
+-- •	email as NOT NULL and UNIQUE.
+-- •	phone as an optional field.
+
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The library_members table must be created successfully with the specified constraints.
+
+-- query
+
+CREATE TABLE library_members (
+    member_id INT PRIMARY KEY,
+    member_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(15)
+);
+
+
+-- 6)A bank wants to maintain customer account details. The system should store the account ID, customer name, account number, balance, and status.
+-- Every account must have a unique account ID and account number. The customer name and account number are mandatory. A newly created account should have the status Active by default.
+-- Write a SQL statement to create the bank_accounts table with:
+-- •	account_id as the primary key.
+-- •	customer_name as NOT NULL.
+-- •	account_number as NOT NULL and UNIQUE.
+-- •	balance as an optional field.
+-- •	status with a default value of Active.
+
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The bank_accounts table must be created successfully with the specified constraints
+
+-- query
+
+CREATE TABLE bank_accounts (
+    account_id INT PRIMARY KEY,
+    customer_name VARCHAR(100) NOT NULL,
+    account_number VARCHAR(20) NOT NULL UNIQUE,
+    balance DECIMAL(12,2),
+    status VARCHAR(20) DEFAULT 'Active'
+);
+
+
+-- 7)A company wants to maintain employee attendance records. Each attendance record must have a unique attendance ID.
+-- The attendance percentage must always be between 0 and 100. If no attendance status is specified, the system should consider the employee as Present.
+-- Write a SQL statement to create the attendance table with:
+-- •	attendance_id as the primary key.
+-- •	employee_id as NOT NULL.
+-- •	attendance_percentage between 0 and 100.
+-- •	attendance_status with a default value of Present.
+
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The attendance table must be created successfully with the specified constraints.
+
+-- query
+
+CREATE TABLE attendance (
+    attendance_id INT PRIMARY KEY,
+    employee_id INT NOT NULL,
+    attendance_percentage DECIMAL(5,2)
+        CHECK (attendance_percentage BETWEEN 0 AND 100),
+    attendance_status VARCHAR(20) DEFAULT 'Present'
+);
+
+
+-- 8)An online shopping application wants to maintain customer and order information.
+-- Each customer has a unique customer ID, a name, and a unique email address. Every order belongs to an existing customer. The order amount cannot be negative, and a new order should have the status Pending by default.
+-- Write SQL statements to create the customers and orders tables.
+-- Apply the following constraints:
+-- •	customer_id and order_id must be primary keys.
+-- •	customer_name must be NOT NULL.
+-- •	email must be NOT NULL and UNIQUE.
+-- •	customer_id in orders must be NOT NULL and must reference customers.customer_id.
+-- •	order_amount cannot be negative.
+-- •	order_status must have the default value Pending.
+
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The customers and orders tables must be created successfully with the specified relationship and constraints.
+
+-- query
+
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    order_amount DECIMAL(10,2) CHECK (order_amount >= 0),
+    order_status VARCHAR(20) DEFAULT 'Pending',
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+);
+
+-- A company wants to maintain department and employee information.
+-- Each department has a unique department ID, a unique department name, and an optional location. Every employee must belong to an existing department.
+-- Employee email addresses must be unique, salary cannot be negative, and the employment status should be Active by default.
+-- No console input.
+-- OUTPUT FORMAT
+-- The departments and employees tables must be created successfully with the specified constraints and relationship.
+
+-- query
+
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100) NOT NULL UNIQUE,
+    location VARCHAR(100)
+);
+
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    department_id INT,
+    salary DECIMAL(10,2) CHECK (salary >= 0),
+    employment_status VARCHAR(20) DEFAULT 'Active',
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+
+-- A college wants to maintain student, course, and enrollment information.
+-- Each student has a unique student ID and email address. Students must be at least 17 years old.
+-- Each course has a unique course ID and course name. The course duration must be greater than zero.
+-- A student can enroll in multiple courses, and a course can have multiple students, but a student cannot be enrolled in the same course more than once. The enrollment table must maintain the relationship between students and courses.
+-- INPUT FORMAT
+-- No console input.
+-- OUTPUT FORMAT
+-- The students, courses, and enrollments tables must be created successfully with the specified constraints and relationships
+
+-- query
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    age INT CHECK (age >= 17)
+);
+
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL UNIQUE,
+    duration INT CHECK (duration > 0)
+);
+
+CREATE TABLE enrollments (
+    enrollment_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    enrollment_status VARCHAR(20) DEFAULT 'Active',
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (course_id) REFERENCES courses(course_id),
+    UNIQUE (student_id, course_id)
+);
